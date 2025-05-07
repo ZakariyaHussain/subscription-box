@@ -11,7 +11,7 @@ const Navbar = () => {
 
     const links = <>
         <li><NavLink to='/'>Home</NavLink></li>
-        <li><NavLink to='/profile'>Profile</NavLink></li>
+        <li><NavLink to='/profile'>My Profile</NavLink></li>
         <li><NavLink to='/register'>Register</NavLink></li>
         <li><NavLink to='/login'>Login</NavLink></li>
 
@@ -51,10 +51,10 @@ const Navbar = () => {
                 {
                     user ? 
                     <>
-                        <span>{user.email}</span>
+                        <span>{user.displayName ? user.displayName : user.email}</span>
                         <div className="avatar">
                             <div className="w-20 rounded mr-6">
-                                <img src="https://img.daisyui.com/images/profile/demo/batperson@192.webp" />
+                                <img src={user.photoURL ? user.photoURL : "https://img.daisyui.com/images/profile/demo/batperson@192.webp"} />
                             </div>
                         </div>
                         <a onClick={handleLogout} className='btn'>Logout</a>
