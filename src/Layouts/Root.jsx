@@ -1,14 +1,15 @@
 import React from 'react';
-import Navbar from '../Components/Header/Navbar';
+import Navbar from '../Components/Navbar/Navbar';
 import { Outlet } from 'react-router';
-import Banner from '../Components/Header/Banner';
+import Banner from '../Components/Banner';
+import Footer from '../Components/Footer/Footer';
 
 const Root = () => {
     return (
         <div>
             <Navbar></Navbar>
-            <Banner></Banner>
             <Outlet></Outlet>
+            <Footer></Footer>
         </div>
     );
 };

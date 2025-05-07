@@ -1,0 +1,58 @@
+    [
+      {
+        "id": "sub001",
+        "thumbnail": "https://example.com/images/service1.jpg",
+        "name": "ProTech Tools Suite",
+        "tech_category": "Software Development",
+        "price": 29.99,
+        "currency": "USD",
+        "frequency": "monthly"
+      },
+      {
+        "id": "sub002",
+        "thumbnail": "https://example.com/images/service2.jpg",
+        "name": "CloudGuard Security",
+        "tech_category": "Cybersecurity",
+        "price": 19.99,
+        "currency": "USD",
+        "frequency": "monthly"
+      },
+      {
+        "id": "sub003",
+        "thumbnail": "https://example.com/images/service3.jpg",
+        "name": "DesignLab Pro",
+        "tech_category": "Graphic Design",
+        "price": 14.99,
+        "currency": "USD",
+        "frequency": "monthly"
+      },
+      {
+        "id": "sub004",
+        "thumbnail": "https://example.com/images/service4.jpg",
+        "name": "CodeBase Premium",
+        "tech_category": "Programming Tools",
+        "price": 24.99,
+        "currency": "USD",
+        "frequency": "monthly"
+      },
+      {
+        "id": "sub005",
+        "thumbnail": "https://example.com/images/service5.jpg",
+        "name": "DataStream Analytics",
+        "tech_category": "Data Science",
+        "price": 34.99,
+        "currency": "USD",
+        "frequency": "monthly"
+      },
+      {
+        "id": "sub006",
+        "thumbnail": "https://example.com/images/service6.jpg",
+        "name": "AI Content Wizard",
+        "tech_category": "Artificial Intelligence",
+        "price": 39.99,
+        "currency": "USD",
+        "frequency": "monthly"
+      }
+    ]
+ 
+  

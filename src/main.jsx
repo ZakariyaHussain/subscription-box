@@ -9,6 +9,9 @@ import {
 import Root from './Layouts/Root.jsx';
 import Home from './Components/Home.jsx';
 import AuthProvider from './Contexts/AuthProvider.jsx';
+import Profile from './Components/Profile.jsx';
+import Login from './Components/Login.jsx';
+import Register from './Components/Register.jsx';
 
 
 const router = createBrowserRouter([
@@ -19,6 +22,18 @@ const router = createBrowserRouter([
       {
         index: true,
         Component: Home
+      },
+      {
+        path: 'profile',
+        Component: Profile
+      },
+      {
+        path: 'login',
+        Component: Login
+      },
+      {
+        path: 'register',
+        Component: Register
       }
     ]
   }
