@@ -1,6 +1,7 @@
 import React, { use } from 'react';
 import { AuthContext } from '../Contexts/AuthContext';
 import { Link } from 'react-router';
+import { Helmet } from 'react-helmet-async';
 
 const Login = () => {
     const { userLogin, userGoogleLogin } = use(AuthContext);
@@ -23,20 +24,23 @@ const Login = () => {
     }
 
     // google login
-    const handleGoogleLogin = () =>{
+    const handleGoogleLogin = () => {
         userGoogleLogin()
-        .then(result =>{
-            console.log(result.user);
-            return (result.user);
-        })
-        .catch(error =>{
-            console.log(error);
-            return (error.message);
-        })
+            .then(result => {
+                console.log(result.user);
+                return (result.user);
+            })
+            .catch(error => {
+                console.log(error);
+                return (error.message);
+            })
     }
     return (
 
         <div className="card bg-base-100 w-full max-w-sm mx-auto my-16 shrink-0 shadow-2xl">
+            <Helmet>
+                <title>Subscription-Box | Login</title>
+            </Helmet>
             <h1 className="text-center text-5xl font-bold">Login now!</h1>
             <div className="card-body">
                 <form onSubmit={handleLogin} className="fieldset">

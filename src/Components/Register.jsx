@@ -2,6 +2,7 @@ import React, { use } from 'react';
 import { AuthContext } from '../Contexts/AuthContext';
 import { Link } from 'react-router';
 import { auth } from '../Firebase.init';
+import { Helmet } from 'react-helmet-async';
 
 const Register = () => {
 
@@ -25,18 +26,21 @@ const Register = () => {
     }
 
     // google login
-    const handleGoogleLogin = () =>{
+    const handleGoogleLogin = () => {
         userGoogleLogin()
-        .then((result) =>{
-            console.log(result);
-        })
-        .catch((error) =>{
-            console.log(error);
-        })
+            .then((result) => {
+                console.log(result);
+            })
+            .catch((error) => {
+                console.log(error);
+            })
     }
 
     return (
         <div className="card bg-base-100 w-full max-w-sm mx-auto mt-10 shrink-0 shadow-2xl">
+            <Helmet>
+                <title>Subscription-Box | Register</title>
+            </Helmet>
             <h1 className="text-center text-5xl font-bold">Register now!</h1>
             <div className="card-body">
                 <form onSubmit={handleRegisterForm} className="fieldset">

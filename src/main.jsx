@@ -15,6 +15,8 @@ import Register from './Components/Register.jsx';
 import Error from './Components/Error.jsx';
 import ServiceDetails from './Components/ServiceDetails.jsx';
 import PrivateRoute from './Components/Routes/PrivateRoute.jsx';
+import { HelmetProvider } from 'react-helmet-async';
+
 
 
 const router = createBrowserRouter([
@@ -49,8 +51,10 @@ const router = createBrowserRouter([
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <AuthProvider>
-      <RouterProvider router={router}></RouterProvider>
-    </AuthProvider>
+    <HelmetProvider>
+      <AuthProvider>
+        <RouterProvider router={router}></RouterProvider>
+      </AuthProvider>
+    </HelmetProvider>
   </StrictMode>,
 )
