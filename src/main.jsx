@@ -12,12 +12,14 @@ import AuthProvider from './Contexts/AuthProvider.jsx';
 import Profile from './Components/Profile.jsx';
 import Login from './Components/Login.jsx';
 import Register from './Components/Register.jsx';
+import Error from './Components/Error.jsx';
 
 
 const router = createBrowserRouter([
   {
     path: '/',
     Component: Root,
+    errorElement: <Error></Error>,
     children: [
       {
         index: true,
