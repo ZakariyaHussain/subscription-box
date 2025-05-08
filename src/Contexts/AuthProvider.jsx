@@ -8,25 +8,30 @@ const googleProvider = new GoogleAuthProvider();
 const AuthProvider = ({ children }) => {
 
     const [user, setUser] = useState(null);
+    const [loading, setLoading] = useState(true);
 
     //user create
     const createUser = (email, password) =>{
+        setLoading(true);
         return createUserWithEmailAndPassword(auth, email, password);
     }
 
     //user login
     const userLogin = (email, password) =>{
+        setLoading(true);
         return signInWithEmailAndPassword(auth, email, password);
         
     }
 
     //user login with google
     const userGoogleLogin = () =>{
+        setLoading(true);
         return signInWithPopup(auth, googleProvider);
     }
 
     // user logout
     const userLogout = () =>{
+        setLoading(true);
         return signOut(auth);
     }
 
@@ -40,15 +45,19 @@ const AuthProvider = ({ children }) => {
     //     }
     // })
     useEffect(() =>{
-        const unsubscribe = onAuthStateChanged(auth, (currentUser) =>{
+        const unsubscribe = onAuthStateChanged(auth, currentUser =>{
             //console.log('Have a user in useEffect', currentUser);
             setUser(currentUser);
+            setLoading(false);
         })
-        return unsubscribe;
+        return () => {
+            unsubscribe();
+        };
     },[])
 
      const userInfo = {
         user,
+        loading,
         createUser,
         userLogin,
         userGoogleLogin,

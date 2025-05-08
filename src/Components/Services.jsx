@@ -1,6 +1,13 @@
 import React from 'react';
 
+
 const Services = () => {
+    const subscriptionPromise = fetch('./SubscriptionData.json')
+    .then((Response) => Response.json())
+    
+    // const {id, name, tech_category, price, frequency} = subscriptionPromise;
+    console.log(subscriptionPromise.price);
+
     return (
         <div className='grid md:grid-cols-3 gap-6 mx-auto'>
             {/* card 1 */}
@@ -9,7 +16,7 @@ const Services = () => {
                     <span className="badge badge-xs badge-warning">Most Popular</span>
                     <div className="flex justify-between">
                         <h2 className="text-3xl font-bold">Premium</h2>
-                        <span className="text-xl">$29/mo</span>
+                        <span className="text-xl">{subscriptionPromise.price}</span>
                     </div>
                     <ul className="mt-6 flex flex-col gap-2 text-xs">
                         <li>
@@ -38,7 +45,7 @@ const Services = () => {
                         </li>
                     </ul>
                     <div className="mt-6">
-                        <button className="btn btn-primary btn-block">Subscribe</button>
+                        <button className="btn btn-primary btn-block">View Details</button>
                     </div>
                 </div>
             </div>

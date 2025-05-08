@@ -13,6 +13,8 @@ import Profile from './Components/Profile.jsx';
 import Login from './Components/Login.jsx';
 import Register from './Components/Register.jsx';
 import Error from './Components/Error.jsx';
+import ServiceDetails from './Components/ServiceDetails.jsx';
+import PrivateRoute from './Components/Routes/PrivateRoute.jsx';
 
 
 const router = createBrowserRouter([
@@ -36,6 +38,10 @@ const router = createBrowserRouter([
       {
         path: 'register',
         Component: Register
+      },
+      {
+        path: 'serviceDetails',
+        element: <PrivateRoute><ServiceDetails></ServiceDetails></PrivateRoute>
       }
     ]
   }
